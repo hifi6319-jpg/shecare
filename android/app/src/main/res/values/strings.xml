@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">SHE CARE</string>
+    <string name="title_activity_main">SHE CARE</string>
+    <string name="package_name">com.sreealagarenterprises.shecare</string>
+    <string name="custom_url_scheme">com.sreealagarenterprises.shecare</string>
+</resources>

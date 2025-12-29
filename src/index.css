@@ -1,0 +1,152 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --primary: #10b981;
+        --primary-dark: #059669;
+        --secondary: #f59e0b;
+        --light: #f0fdf4;
+        --dark: #0f172a;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        @apply bg-white text-dark antialiased overflow-x-hidden;
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+}
+
+@layer components {
+    .glass-effect {
+        @apply bg-white/90 backdrop-blur-md border border-white/20;
+    }
+
+    .premium-card {
+        @apply bg-white rounded-2xl overflow-hidden shadow-lg transition-all duration-300 relative border-t-4 border-primary hover:-translate-y-2 hover:shadow-2xl;
+    }
+
+    .gradient-text {
+        @apply bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent;
+    }
+
+    .section-padding {
+        @apply py-20 md:py-32;
+    }
+}
+
+@layer utilities {
+    .animate-float {
+        animation: float 6s ease-in-out infinite;
+    }
+
+    .glass-dark {
+        @apply bg-dark/10 backdrop-blur-md border border-white/10;
+    }
+
+    .text-reveal {
+        @apply relative inline-block overflow-hidden;
+    }
+
+    .text-reveal::after {
+        content: '';
+        @apply absolute inset-0 bg-primary transform origin-left scale-x-0 transition-transform duration-500 ease-out;
+    }
+
+    .text-reveal.active::after {
+        @apply scale-x-100;
+        animation: reveal-swipe 0.8s forwards;
+    }
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+@keyframes reveal-swipe {
+    0% {
+        transform: scaleX(0);
+        transform-origin: left;
+    }
+
+    50% {
+        transform: scaleX(1);
+        transform-origin: left;
+    }
+
+    50.1% {
+        transform: scaleX(1);
+        transform-origin: right;
+    }
+
+    100% {
+        transform: scaleX(0);
+        transform-origin: right;
+    }
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes reverse-spin {
+    from {
+        transform: rotate(360deg);
+    }
+
+    to {
+        transform: rotate(0deg);
+    }
+}
+
+@keyframes loading-bar {
+    0% {
+        transform: translateX(-100%);
+    }
+
+    100% {
+        transform: translateX(0);
+    }
+}
+
+@keyframes reveal {
+    0% {
+        transform: translateY(30px);
+        opacity: 0;
+    }
+
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes fade-out {
+    0% {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    100% {
+        opacity: 0;
+        visibility: hidden;
+    }
+}
